@@ -1,11 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using GestionCabinetMedical.BLL.Models;
 using GestionCabinetMedical.BLL.Managers;
@@ -18,12 +12,117 @@ namespace GestionCabinetMedical.UI.Forms
         private readonly PatientManager _patientManager = new PatientManager();
         private readonly MedecinManager _medecinManager = new MedecinManager();
         private readonly RendezVousManager _rendezVousManager = new RendezVousManager();
+
+        private readonly Color bleuFonce = Color.FromArgb(24, 45, 75);
+        private readonly Color bleu = Color.FromArgb(45, 115, 190);
+        private readonly Color fond = Color.FromArgb(244, 247, 251);
+
         public FrmRendezVous()
         {
             InitializeComponent();
+            AppliquerDesign();
             ChargerPatients();
             ChargerMedecins();
         }
+
+        private void AppliquerDesign()
+        {
+            BackColor = fond;
+            Font = new Font("Segoe UI", 10F);
+            Text = "Cabinet Médical | Planification d'un rendez-vous";
+            Size = new Size(850, 700);
+            MinimumSize = new Size(750, 650);
+            StartPosition = FormStartPosition.CenterParent;
+
+            lblTitre.Text = "PLANIFIER UN RENDEZ-VOUS";
+            lblTitre.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            lblTitre.ForeColor = Color.White;
+            lblTitre.BackColor = bleuFonce;
+            lblTitre.TextAlign = ContentAlignment.MiddleLeft;
+            lblTitre.Location = new Point(0, 0);
+            lblTitre.Size = new Size(ClientSize.Width, 85);
+            lblTitre.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+
+            StyliserLabel(lblPatient);
+            StyliserLabel(lblMedecin);
+            StyliserLabel(lblDateHeure);
+            StyliserLabel(lblDuree);
+            StyliserLabel(lblMotif);
+
+            lblPatient.Location = new Point(45, 125);
+            lblMedecin.Location = new Point(45, 205);
+            lblDateHeure.Location = new Point(45, 285);
+            lblDuree.Location = new Point(45, 365);
+            lblMotif.Location = new Point(45, 445);
+
+            StyliserCombo(cmbPatient);
+            StyliserCombo(cmbMedecin);
+
+            cmbPatient.Location = new Point(230, 120);
+            cmbMedecin.Location = new Point(230, 200);
+            cmbPatient.Size = new Size(450, 38);
+            cmbMedecin.Size = new Size(450, 38);
+
+            dtpDateHeure.Font = new Font("Segoe UI", 10F);
+            dtpDateHeure.Location = new Point(230, 280);
+            dtpDateHeure.Size = new Size(300, 38);
+
+            nudDuree.Font = new Font("Segoe UI", 11F);
+            nudDuree.Location = new Point(230, 360);
+            nudDuree.Size = new Size(150, 38);
+            nudDuree.BackColor = Color.White;
+
+            txtMotif.Font = new Font("Segoe UI", 10F);
+            txtMotif.Location = new Point(230, 440);
+            txtMotif.Size = new Size(450, 90);
+            txtMotif.Multiline = true;
+            txtMotif.ScrollBars = ScrollBars.Vertical;
+            txtMotif.BorderStyle = BorderStyle.FixedSingle;
+
+            StyliserBouton(btnEnregistrer,
+                Color.FromArgb(28, 150, 125), Color.White);
+
+            btnEnregistrer.Text = "Enregistrer le rendez-vous";
+            btnEnregistrer.Location = new Point(230, 565);
+            btnEnregistrer.Size = new Size(260, 48);
+
+            StyliserBouton(btnAnnuler,
+                Color.FromArgb(190, 55, 65), Color.White);
+
+            btnAnnuler.Location = new Point(510, 565);
+            btnAnnuler.Size = new Size(170, 48);
+
+            Resize += (s, e) =>
+            {
+                lblTitre.Width = ClientSize.Width;
+            };
+        }
+
+        private void StyliserLabel(Label label)
+        {
+            label.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            label.ForeColor = bleuFonce;
+        }
+
+        private void StyliserCombo(ComboBox combo)
+        {
+            combo.Font = new Font("Segoe UI", 10F);
+            combo.DropDownStyle = ComboBoxStyle.DropDownList;
+            combo.BackColor = Color.White;
+            combo.FlatStyle = FlatStyle.Flat;
+        }
+
+        private void StyliserBouton(Button bouton, Color couleur, Color texte)
+        {
+            bouton.BackColor = couleur;
+            bouton.ForeColor = texte;
+            bouton.FlatStyle = FlatStyle.Flat;
+            bouton.FlatAppearance.BorderSize = 0;
+            bouton.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            bouton.Cursor = Cursors.Hand;
+            bouton.UseVisualStyleBackColor = false;
+        }
+
         private void ChargerPatients()
         {
             var patients = _patientManager.ObtenirTous();
@@ -32,6 +131,7 @@ namespace GestionCabinetMedical.UI.Forms
             cmbPatient.DisplayMember = "Nom";
             cmbPatient.ValueMember = "IdPatient";
         }
+
         private void ChargerMedecins()
         {
             var medecins = _medecinManager.ObtenirTous();
@@ -43,7 +143,6 @@ namespace GestionCabinetMedical.UI.Forms
 
         private void FrmRendezVous_Load(object sender, EventArgs e)
         {
-
         }
 
         private void btnEnregistrer_Click(object sender, EventArgs e)
@@ -72,8 +171,8 @@ namespace GestionCabinetMedical.UI.Forms
 
                 MessageBox.Show("Rendez-vous planifié avec succès.");
 
-                this.DialogResult = DialogResult.OK;
-                this.Close();
+                DialogResult = DialogResult.OK;
+                Close();
             }
             catch (ValidationException ex)
             {
@@ -84,12 +183,11 @@ namespace GestionCabinetMedical.UI.Forms
 
         private void btnAnnuler_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
 
         private void lblTitre_Click(object sender, EventArgs e)
         {
-
         }
     }
 }

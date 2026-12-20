@@ -1,11 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using GestionCabinetMedical.BLL.Models;
 using GestionCabinetMedical.BLL.Managers;
@@ -16,11 +11,119 @@ namespace GestionCabinetMedical.UI.Forms
     {
         private readonly MedecinManager _medecinManager = new MedecinManager();
         private readonly RendezVousManager _rendezVousManager = new RendezVousManager();
+
+        private readonly Color bleuFonce = Color.FromArgb(24, 45, 75);
+        private readonly Color bleu = Color.FromArgb(45, 115, 190);
+        private readonly Color fond = Color.FromArgb(244, 247, 251);
+
         public FrmAgenda()
         {
             InitializeComponent();
+            AppliquerDesign();
             ChargerMedecins();
         }
+
+        private void AppliquerDesign()
+        {
+            BackColor = fond;
+            Font = new Font("Segoe UI", 10F);
+            Text = "Cabinet Médical | Agenda des rendez-vous";
+            Size = new Size(1150, 720);
+            MinimumSize = new Size(1000, 620);
+            StartPosition = FormStartPosition.CenterScreen;
+
+            lblTitre.Text = "AGENDA DES RENDEZ-VOUS";
+            lblTitre.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
+            lblTitre.ForeColor = Color.White;
+            lblTitre.BackColor = bleuFonce;
+            lblTitre.TextAlign = ContentAlignment.MiddleLeft;
+            lblTitre.Location = new Point(0, 0);
+            lblTitre.Size = new Size(ClientSize.Width, 85);
+            lblTitre.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+
+            lblMedecin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblMedecin.ForeColor = bleuFonce;
+            lblMedecin.Location = new Point(35, 115);
+
+            cmbMedecin.Font = new Font("Segoe UI", 10F);
+            cmbMedecin.Location = new Point(35, 145);
+            cmbMedecin.Size = new Size(260, 35);
+
+            lblDate.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblDate.ForeColor = bleuFonce;
+            lblDate.Location = new Point(330, 115);
+
+            dtpDate.Font = new Font("Segoe UI", 10F);
+            dtpDate.Location = new Point(330, 145);
+            dtpDate.Size = new Size(230, 35);
+
+            StyliserBouton(btnRechercher, bleu, Color.White);
+            btnRechercher.Text = "Afficher l'agenda";
+            btnRechercher.Location = new Point(590, 143);
+            btnRechercher.Size = new Size(155, 42);
+
+            StyliserBouton(btnCreneauxLibres,
+                Color.FromArgb(28, 150, 125), Color.White);
+            btnCreneauxLibres.Location = new Point(35, 200);
+            btnCreneauxLibres.Size = new Size(210, 42);
+
+            StyliserBouton(btnExporterCSV,
+                Color.FromArgb(125, 90, 190), Color.White);
+            btnExporterCSV.Location = new Point(265, 200);
+            btnExporterCSV.Size = new Size(175, 42);
+
+            dgvAgenda.Location = new Point(35, 270);
+            dgvAgenda.Size = new Size(ClientSize.Width - 70, 330);
+            dgvAgenda.Anchor = AnchorStyles.Top | AnchorStyles.Bottom |
+                               AnchorStyles.Left | AnchorStyles.Right;
+
+            dgvAgenda.BackgroundColor = Color.White;
+            dgvAgenda.BorderStyle = BorderStyle.None;
+            dgvAgenda.EnableHeadersVisualStyles = false;
+            dgvAgenda.ColumnHeadersDefaultCellStyle.BackColor = bleuFonce;
+            dgvAgenda.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvAgenda.ColumnHeadersDefaultCellStyle.Font =
+                new Font("Segoe UI", 10F, FontStyle.Bold);
+            dgvAgenda.ColumnHeadersHeight = 45;
+
+            dgvAgenda.DefaultCellStyle.Font = new Font("Segoe UI", 10F);
+            dgvAgenda.DefaultCellStyle.ForeColor = Color.FromArgb(45, 55, 72);
+            dgvAgenda.DefaultCellStyle.SelectionBackColor =
+                Color.FromArgb(210, 230, 250);
+            dgvAgenda.DefaultCellStyle.SelectionForeColor = bleuFonce;
+
+            dgvAgenda.AlternatingRowsDefaultCellStyle.BackColor =
+                Color.FromArgb(240, 245, 250);
+
+            dgvAgenda.RowTemplate.Height = 38;
+            dgvAgenda.GridColor = Color.FromArgb(225, 230, 238);
+
+            StyliserBouton(btnQuitter, bleuFonce, Color.White);
+            btnQuitter.Size = new Size(130, 42);
+            btnQuitter.Location = new Point(ClientSize.Width - 165, 625);
+            btnQuitter.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+
+            Resize += (s, e) =>
+            {
+                lblTitre.Width = ClientSize.Width;
+                dgvAgenda.Width = ClientSize.Width - 70;
+                dgvAgenda.Height = ClientSize.Height - 350;
+                btnQuitter.Location = new Point(ClientSize.Width - 165,
+                    ClientSize.Height - 65);
+            };
+        }
+
+        private void StyliserBouton(Button bouton, Color couleur, Color texte)
+        {
+            bouton.BackColor = couleur;
+            bouton.ForeColor = texte;
+            bouton.FlatStyle = FlatStyle.Flat;
+            bouton.FlatAppearance.BorderSize = 0;
+            bouton.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            bouton.Cursor = Cursors.Hand;
+            bouton.UseVisualStyleBackColor = false;
+        }
+
         private void ChargerMedecins()
         {
             var medecins = _medecinManager.ObtenirTous();
@@ -35,7 +138,10 @@ namespace GestionCabinetMedical.UI.Forms
 
             foreach (var medecin in medecins)
             {
-                medecin.Nom = medecin.Prenom + " " + medecin.Nom;
+                if (medecin.IdMedecin != 0)
+                {
+                    medecin.Nom = medecin.Prenom + " " + medecin.Nom;
+                }
             }
 
             cmbMedecin.DataSource = medecins;
@@ -46,7 +152,8 @@ namespace GestionCabinetMedical.UI.Forms
 
         private void btnRechercher_Click(object sender, EventArgs e)
         {
-            if (cmbMedecin.SelectedValue == null)
+            if (cmbMedecin.SelectedValue == null ||
+                Convert.ToInt32(cmbMedecin.SelectedValue) == 0)
             {
                 MessageBox.Show("Veuillez sélectionner un médecin.");
                 return;
@@ -106,7 +213,8 @@ namespace GestionCabinetMedical.UI.Forms
 
                 if (dialogue.ShowDialog() == DialogResult.OK)
                 {
-                    _rendezVousManager.ExporterAgendaCSV(idMedecin, date, dialogue.FileName);
+                    _rendezVousManager.ExporterAgendaCSV(
+                        idMedecin, date, dialogue.FileName);
 
                     MessageBox.Show("Agenda exporté avec succès.");
                 }
@@ -115,12 +223,11 @@ namespace GestionCabinetMedical.UI.Forms
 
         private void FrmAgenda_Load(object sender, EventArgs e)
         {
-
         }
 
         private void btnQuitter_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Close();
         }
     }
 }
