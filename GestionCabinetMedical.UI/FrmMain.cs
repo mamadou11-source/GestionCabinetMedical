@@ -154,11 +154,35 @@ namespace GestionCabinetMedical.UI
             tableau.Controls.Add(btnQuitter);
             btnQuitter.BringToFront();
 
+            // Pied de page
+            Label lblCopyright = new Label
+            {
+                Text = "© 2026 Collège LaSalle | Support et contacts | Tous droits réservés.",
+                Font = new Font("Segoe UI", 9F),
+                ForeColor = Color.FromArgb(110, 120, 135),
+                TextAlign = ContentAlignment.MiddleCenter,
+                Location = new Point(35, tableau.ClientSize.Height - 35),
+                Size = new Size(tableau.ClientSize.Width - 260, 25),
+                Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right
+            };
+
+            tableau.Controls.Add(lblCopyright);
+            lblCopyright.BringToFront();
+
+            // Adaptation au redimensionnement
             tableau.Resize += (s, e) =>
             {
                 btnQuitter.Location = new Point(
                     tableau.ClientSize.Width - 225,
                     tableau.ClientSize.Height - 75);
+
+                lblCopyright.Location = new Point(
+                    35,
+                    tableau.ClientSize.Height - 35);
+
+                lblCopyright.Size = new Size(
+                    tableau.ClientSize.Width - 260,
+                    25);
             };
         }
 
