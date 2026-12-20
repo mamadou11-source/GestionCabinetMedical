@@ -3,17 +3,37 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using GestionCabinetMedical.UI.Forms;
+using GestionCabinetMedical.BLL.Managers;
 
 namespace GestionCabinetMedical.UI
 {
     public partial class FrmMain : Form
     {
+        // Couleurs principales utilisées dans le tableau de bord.
         private readonly Color bleuFonce = Color.FromArgb(20, 35, 60);
         private readonly Color bleu = Color.FromArgb(45, 115, 190);
         private readonly Color fond = Color.FromArgb(244, 247, 251);
 
+        // Managers utilisés pour récupérer les statistiques depuis la base de données.
+        private readonly PatientManager patientManager = new PatientManager();
+        private readonly MedecinManager medecinManager = new MedecinManager();
+        private readonly RendezVousManager rendezVousManager = new RendezVousManager();
+
+        // Contrôles de la date et de l'heure.
         private Label? lblDateHeure;
         private System.Windows.Forms.Timer? timerHorloge;
+
+        // Labels affichant les valeurs des quatre statistiques.
+        private Label? lblNombrePatients;
+        private Label? lblNombreMedecins;
+        private Label? lblRendezVousAujourdhui;
+        private Label? lblRendezVousAnnules;
+
+        // Cartes statistiques, conservées pour adapter leur largeur au redimensionnement.
+        private Panel? cartePatients;
+        private Panel? carteMedecins;
+        private Panel? carteRendezVous;
+        private Panel? carteAnnulations;
 
         public FrmMain()
         {
@@ -21,6 +41,7 @@ namespace GestionCabinetMedical.UI
             ConstruireInterface();
         }
 
+        // Construit l'ensemble de l'interface du tableau de bord.
         private void ConstruireInterface()
         {
             Text = "Cabinet Médical | Tableau de bord";
@@ -33,11 +54,14 @@ namespace GestionCabinetMedical.UI
             MaximizeBox = true;
             MinimizeBox = true;
 
+            // Masque les anciens contrôles du Designer qui ne sont plus utilisés ici.
             menuStrip1.Visible = false;
             lblTitre.Visible = false;
             lblSousTitre.Visible = false;
 
-            // BARRE LATERALE
+            // ---------------------------------------------------------
+            // BARRE LATÉRALE
+            // ---------------------------------------------------------
             Panel sidebar = new Panel
             {
                 Dock = DockStyle.Left,
@@ -48,7 +72,7 @@ namespace GestionCabinetMedical.UI
             Controls.Add(sidebar);
             sidebar.BringToFront();
 
-            // LOGO
+            // Affiche le logo du cabinet si le fichier est présent.
             PictureBox logo = new PictureBox
             {
                 Location = new Point(45, 25),
@@ -72,15 +96,16 @@ namespace GestionCabinetMedical.UI
 
             sidebar.Controls.Add(logo);
 
-            // NOM DU CABINET
+            // Nom du cabinet sous le logo.
             Label lblNomCabinet = new Label
             {
                 Text = "CABINET MÉDICAL",
-                Font = new Font("Segoe UI", 13F, FontStyle.Bold),
+                Font = new Font("Segoe UI", 11F, FontStyle.Bold),
                 ForeColor = Color.White,
-                Location = new Point(20, 135),
-                Size = new Size(205, 35),
-                TextAlign = ContentAlignment.MiddleCenter
+                Location = new Point(10, 135),
+                Size = new Size(225, 40),
+                TextAlign = ContentAlignment.MiddleCenter,
+                AutoSize = false
             };
 
             sidebar.Controls.Add(lblNomCabinet);
@@ -96,7 +121,7 @@ namespace GestionCabinetMedical.UI
 
             sidebar.Controls.Add(lblNavigation);
 
-            // BOUTONS DE NAVIGATION
+            // Boutons permettant d'ouvrir les différents modules.
             AjouterBoutonMenu(sidebar, "⌂   Tableau de bord", 245,
                 () => { });
 
@@ -112,6 +137,7 @@ namespace GestionCabinetMedical.UI
             AjouterBoutonMenu(sidebar, "◷   Rendez-vous", 465,
                 () => OuvrirFormulaire(new FrmRendezVous()));
 
+            // Séparateur au-dessus du bouton Quitter.
             Panel ligne = new Panel
             {
                 Location = new Point(20, 535),
@@ -135,10 +161,11 @@ namespace GestionCabinetMedical.UI
 
             btnQuitterMenu.FlatAppearance.BorderSize = 0;
             btnQuitterMenu.Click += (s, e) => Close();
-
             sidebar.Controls.Add(btnQuitterMenu);
 
+            // ---------------------------------------------------------
             // ZONE PRINCIPALE
+            // ---------------------------------------------------------
             Panel contenu = new Panel
             {
                 Dock = DockStyle.Fill,
@@ -149,7 +176,7 @@ namespace GestionCabinetMedical.UI
             Controls.Add(contenu);
             contenu.BringToFront();
 
-            // TITRE
+            // Titre principal.
             Label titre = new Label
             {
                 Text = "Tableau de bord",
@@ -172,7 +199,7 @@ namespace GestionCabinetMedical.UI
 
             contenu.Controls.Add(sousTitre);
 
-            // DATE ET HEURE
+            // Date et heure mises à jour chaque seconde.
             lblDateHeure = new Label
             {
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
@@ -206,7 +233,7 @@ namespace GestionCabinetMedical.UI
             lblDateHeure.Text = DateTime.Now.ToString(
                 "dddd dd MMMM yyyy | HH:mm:ss");
 
-            // SEPARATION
+            // Ligne de séparation sous l'en-tête.
             Panel separation = new Panel
             {
                 Location = new Point(30, 130),
@@ -218,13 +245,54 @@ namespace GestionCabinetMedical.UI
 
             contenu.Controls.Add(separation);
 
-            // TITRE ACTIONS RAPIDES
+            // ---------------------------------------------------------
+            // CARTES DES STATISTIQUES
+            // ---------------------------------------------------------
+            // Chaque carte affiche une valeur récupérée depuis la base de données.
+            cartePatients = CreerCarteStatistique(
+                "PATIENTS",
+                "0",
+                Color.FromArgb(45, 115, 190),
+                out lblNombrePatients);
+
+            carteMedecins = CreerCarteStatistique(
+                "MÉDECINS",
+                "0",
+                Color.FromArgb(28, 150, 125),
+                out lblNombreMedecins);
+
+            carteRendezVous = CreerCarteStatistique(
+                "RDV AUJOURD'HUI",
+                "0",
+                Color.FromArgb(125, 90, 190),
+                out lblRendezVousAujourdhui);
+
+            carteAnnulations = CreerCarteStatistique(
+                "RDV ANNULÉS",
+                "0",
+                Color.FromArgb(190, 85, 75),
+                out lblRendezVousAnnules);
+
+            contenu.Controls.Add(cartePatients);
+            contenu.Controls.Add(carteMedecins);
+            contenu.Controls.Add(carteRendezVous);
+            contenu.Controls.Add(carteAnnulations);
+
+            // Positionne les quatre cartes sur une même ligne.
+            PositionnerCartesStatistiques(contenu);
+
+            // Charge les valeurs réelles depuis la base de données.
+            ChargerStatistiques();
+
+            // ---------------------------------------------------------
+            // ACTIONS RAPIDES
+            // ---------------------------------------------------------
             Label lblActions = new Label
             {
                 Text = "ACTIONS RAPIDES",
                 Font = new Font("Segoe UI", 15F, FontStyle.Bold),
                 ForeColor = bleuFonce,
-                Location = new Point(35, 180),
+                Location = new Point(35, 280),
                 Size = new Size(400, 40)
             };
 
@@ -235,17 +303,17 @@ namespace GestionCabinetMedical.UI
                 Text = "Accédez rapidement aux principales opérations du cabinet.",
                 Font = new Font("Segoe UI", 10.5F),
                 ForeColor = Color.FromArgb(110, 120, 135),
-                Location = new Point(38, 225),
+                Location = new Point(38, 320),
                 Size = new Size(650, 30)
             };
 
             contenu.Controls.Add(lblDescription);
 
-            // Animation ECG
+            // Animation ECG affichée dans la partie droite du tableau de bord.
             AnimationECG animation = new AnimationECG
             {
-                Location = new Point(480, 250),
-                Size = new Size(650, 420),
+                Location = new Point(480, 350),
+                Size = new Size(650, 350),
                 Anchor = AnchorStyles.Top | AnchorStyles.Left |
                          AnchorStyles.Right | AnchorStyles.Bottom,
                 BackColor = fond
@@ -254,46 +322,46 @@ namespace GestionCabinetMedical.UI
             contenu.Controls.Add(animation);
             animation.SendToBack();
 
-            // AJOUTER PATIENT
+            // Bouton d'accès rapide à l'ajout d'un patient.
             Button btnAjouterPatient = CreerBoutonAction(
                 "＋",
                 "Ajouter un patient",
                 "Créer un nouveau dossier patient",
                 Color.FromArgb(45, 115, 190));
 
-            btnAjouterPatient.Location = new Point(35, 290);
+            btnAjouterPatient.Location = new Point(35, 365);
             btnAjouterPatient.Click += (s, e) =>
                 OuvrirFormulaire(new FrmAjouterPatient());
 
             contenu.Controls.Add(btnAjouterPatient);
 
-            // AJOUTER MEDECIN
+            // Bouton d'accès rapide à l'ajout d'un médecin.
             Button btnAjouterMedecin = CreerBoutonAction(
                 "＋",
                 "Ajouter un médecin",
                 "Enregistrer un nouveau médecin",
                 Color.FromArgb(28, 150, 125));
 
-            btnAjouterMedecin.Location = new Point(35, 410);
+            btnAjouterMedecin.Location = new Point(35, 470);
             btnAjouterMedecin.Click += (s, e) =>
                 OuvrirFormulaire(new FrmAjouterMedecin());
 
             contenu.Controls.Add(btnAjouterMedecin);
 
-            // PLANIFIER RENDEZ-VOUS
+            // Bouton d'accès rapide à la planification d'un rendez-vous.
             Button btnPlanifier = CreerBoutonAction(
                 "＋",
                 "Planifier un rendez-vous",
                 "Programmer une consultation",
                 Color.FromArgb(125, 90, 190));
 
-            btnPlanifier.Location = new Point(35, 530);
+            btnPlanifier.Location = new Point(35, 575);
             btnPlanifier.Click += (s, e) =>
                 OuvrirFormulaire(new FrmRendezVous());
 
             contenu.Controls.Add(btnPlanifier);
 
-            // COPYRIGHT
+            // Mention de copyright en bas de la fenêtre.
             Label lblCopyright = new Label
             {
                 Text = "© 2026 Collège LaSalle | Support et contacts | Tous droits réservés.",
@@ -308,7 +376,7 @@ namespace GestionCabinetMedical.UI
 
             contenu.Controls.Add(lblCopyright);
 
-            // ADAPTATION AU REDIMENSIONNEMENT
+            // Adapte les positions et dimensions lorsque la fenêtre est redimensionnée.
             contenu.Resize += (s, e) =>
             {
                 if (lblDateHeure != null)
@@ -323,10 +391,133 @@ namespace GestionCabinetMedical.UI
                     30, contenu.ClientSize.Height - 35);
 
                 lblCopyright.Width = contenu.ClientSize.Width - 60;
+
+                PositionnerCartesStatistiques(contenu);
             };
         }
 
+        // Crée une carte visuelle pour une statistique du tableau de bord.
+        private Panel CreerCarteStatistique(
+            string titre,
+            string valeurInitiale,
+            Color couleur,
+            out Label labelValeur)
+        {
+            Panel carte = new Panel
+            {
+                Size = new Size(220, 135),
+                BackColor = Color.White,
+                BorderStyle = BorderStyle.FixedSingle,
+                Anchor = AnchorStyles.Top | AnchorStyles.Left
+            };
+
+            // Petite bande colorée sur le côté gauche de la carte.
+            Panel bande = new Panel
+            {
+                Location = new Point(0, 0),
+                Size = new Size(5, 103),
+                BackColor = couleur
+            };
+
+            carte.Controls.Add(bande);
+
+            Label labelTitre = new Label
+            {
+                Text = titre,
+                Location = new Point(18, 15),
+                Size = new Size(180, 28),
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(105, 115, 130)
+            };
+
+            carte.Controls.Add(labelTitre);
+
+            labelValeur = new Label
+            {
+                Text = valeurInitiale,
+                Location = new Point(18, 45),
+                Size = new Size(180, 75),
+                Font = new Font("Segoe UI", 27F, FontStyle.Bold),
+                ForeColor = couleur
+            };
+
+            carte.Controls.Add(labelValeur);
+
+            return carte;
+        }
+
+        // Répartit les quatre cartes de façon régulière dans la zone principale.
+        private void PositionnerCartesStatistiques(Panel contenu)
+        {
+            if (cartePatients == null ||
+                carteMedecins == null ||
+                carteRendezVous == null ||
+                carteAnnulations == null)
+            {
+                return;
+            }
+
+            int margeGauche = 30;
+            int espace = 15;
+            int largeurDisponible = contenu.ClientSize.Width - 60;
+            int largeurCarte = (largeurDisponible - (espace * 3)) / 4;
+
+            // Empêche les cartes de devenir trop petites sur une fenêtre étroite.
+            largeurCarte = Math.Max(150, largeurCarte);
+
+            cartePatients.Location = new Point(margeGauche, 150);
+            carteMedecins.Location = new Point(
+                margeGauche + largeurCarte + espace, 150);
+            carteRendezVous.Location = new Point(
+                margeGauche + (largeurCarte + espace) * 2, 150);
+            carteAnnulations.Location = new Point(
+                margeGauche + (largeurCarte + espace) * 3, 150);
+
+            cartePatients.Width = largeurCarte;
+            carteMedecins.Width = largeurCarte;
+            carteRendezVous.Width = largeurCarte;
+            carteAnnulations.Width = largeurCarte;
+        }
+
+        // Récupère les quatre statistiques à partir des managers de la couche BLL.
+        private void ChargerStatistiques()
+        {
+            try
+            {
+                if (lblNombrePatients != null)
+                    lblNombrePatients.Text = patientManager.CompterPatients().ToString();
+
+                if (lblNombreMedecins != null)
+                    lblNombreMedecins.Text = medecinManager.CompterMedecins().ToString();
+
+                if (lblRendezVousAujourdhui != null)
+                {
+                    lblRendezVousAujourdhui.Text =
+                        rendezVousManager.CompterRendezVousAujourdhui().ToString();
+                }
+
+                if (lblRendezVousAnnules != null)
+                {
+                    lblRendezVousAnnules.Text =
+                        rendezVousManager.CompterRendezVousAnnules().ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                // Informe l'utilisateur si les statistiques ne peuvent pas être chargées.
+                MessageBox.Show(
+                    "Impossible de charger les statistiques du tableau de bord.\n\n" +
+                    "Vérifiez la connexion à la base de données.\n\n" +
+                    "Détail : " + ex.Message,
+                    "Erreur de chargement",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+        }
+
+        // ---------------------------------------------------------
         // NAVIGATION
+        // ---------------------------------------------------------
         private void AjouterBoutonMenu(
             Panel parent,
             string texteBouton,
@@ -349,6 +540,10 @@ namespace GestionCabinetMedical.UI
 
             bouton.FlatAppearance.BorderSize = 0;
 
+            // Le bouton n'est pas sélectionné au départ.
+            bouton.Tag = false;
+
+            // Change la couleur du bouton lorsque la souris le survole.
             bouton.MouseEnter += (s, e) =>
             {
                 bouton.BackColor = Color.FromArgb(45, 115, 190);
@@ -357,16 +552,41 @@ namespace GestionCabinetMedical.UI
 
             bouton.MouseLeave += (s, e) =>
             {
-                bouton.BackColor = bleuFonce;
-                bouton.ForeColor = Color.FromArgb(225, 235, 245);
+                bouton.BackColor = bouton.Tag is bool actif && actif
+                    ? Color.FromArgb(45, 115, 190)
+                    : bleuFonce;
+
+                bouton.ForeColor = Color.White;
             };
 
-            bouton.Click += (s, e) => action();
+            bouton.Click += (s, e) =>
+            {
+                // Désélectionne les autres boutons du menu.
+                foreach (Control controle in parent.Controls)
+                {
+                    if (controle is Button autreBouton)
+                    {
+                        autreBouton.Tag = false;
+                        autreBouton.BackColor = bleuFonce;
+                        autreBouton.ForeColor = Color.FromArgb(225, 235, 245);
+                    }
+                }
+
+                // Met en évidence le bouton sélectionné.
+                bouton.Tag = true;
+                bouton.BackColor = Color.FromArgb(45, 115, 190);
+                bouton.ForeColor = Color.White;
+
+                action();
+            };
 
             parent.Controls.Add(bouton);
         }
 
+        // ---------------------------------------------------------
         // ACTIONS RAPIDES
+        // ---------------------------------------------------------
+        // Construit un bouton d'action avec un titre et une description.
         private Button CreerBoutonAction(
             string symbole,
             string titre,
@@ -404,16 +624,21 @@ namespace GestionCabinetMedical.UI
             return bouton;
         }
 
-        // OUVERTURE DES FORMULAIRES
+        // Ouvre un formulaire secondaire et recharge les statistiques à sa fermeture.
         private void OuvrirFormulaire(Form formulaire)
         {
             using (formulaire)
             {
                 formulaire.ShowDialog(this);
             }
+
+            // Actualise les compteurs après une éventuelle modification des données.
+            ChargerStatistiques();
         }
 
-        // EVENEMENTS EXISTANTS
+        // ---------------------------------------------------------
+        // ÉVÉNEMENTS EXISTANTS DU DESIGNER
+        // ---------------------------------------------------------
         private void lblTitre_Click(object sender, EventArgs e) { }
 
         private void rendezvousToolStripMenuItem1_Click(
@@ -479,6 +704,7 @@ namespace GestionCabinetMedical.UI
             Close();
         }
 
+        // Arrête et libère le timer lorsque le tableau de bord est fermé.
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             timerHorloge?.Stop();

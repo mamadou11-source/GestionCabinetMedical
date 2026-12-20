@@ -47,5 +47,10 @@ namespace GestionCabinetMedical.BLL.Managers
         {
             _dal.SupprimerMedecin(idMedecin);
         }
+        // Retourne le nombre total de médecins pour le tableau de bord.
+        public int CompterMedecins()
+        {
+            return _dal.CompterMedecins();
+        }
     }
 }

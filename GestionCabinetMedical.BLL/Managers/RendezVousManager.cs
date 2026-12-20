@@ -136,5 +136,16 @@ namespace GestionCabinetMedical.BLL.Managers
                 }
             }
         }
+        // Retourne le nombre de rendez-vous planifiés aujourd'hui.
+        public int CompterRendezVousAujourdhui()
+        {
+            return _dal.CompterRendezVousAujourdhui();
+        }
+
+        // Retourne le nombre total de rendez-vous annulés.
+        public int CompterRendezVousAnnules()
+        {
+            return _dal.CompterRendezVousAnnules();
+        }
     }
 }
