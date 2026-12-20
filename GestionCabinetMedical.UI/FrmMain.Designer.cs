@@ -78,14 +78,14 @@
             // listeDesPatientsToolStripMenuItem
             // 
             listeDesPatientsToolStripMenuItem.Name = "listeDesPatientsToolStripMenuItem";
-            listeDesPatientsToolStripMenuItem.Size = new Size(270, 34);
+            listeDesPatientsToolStripMenuItem.Size = new Size(257, 34);
             listeDesPatientsToolStripMenuItem.Text = "Liste des patients";
             listeDesPatientsToolStripMenuItem.Click += listeDesPatientsToolStripMenuItem_Click;
             // 
             // ajouterUnPatientToolStripMenuItem
             // 
             ajouterUnPatientToolStripMenuItem.Name = "ajouterUnPatientToolStripMenuItem";
-            ajouterUnPatientToolStripMenuItem.Size = new Size(270, 34);
+            ajouterUnPatientToolStripMenuItem.Size = new Size(257, 34);
             ajouterUnPatientToolStripMenuItem.Text = "Ajouter un patient";
             // 
             // médecinsToolStripMenuItem
@@ -100,6 +100,7 @@
             listeDesMédecinsToolStripMenuItem.Name = "listeDesMédecinsToolStripMenuItem";
             listeDesMédecinsToolStripMenuItem.Size = new Size(269, 34);
             listeDesMédecinsToolStripMenuItem.Text = "Liste des médecins";
+            listeDesMédecinsToolStripMenuItem.Click += listeDesMédecinsToolStripMenuItem_Click;
             // 
             // ajouterUnMédecinToolStripMenuItem
             // 
@@ -169,6 +170,7 @@
             Name = "FrmMain";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Gestion du cabinet médical";
+            Load += FrmMain_Load;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ResumeLayout(false);

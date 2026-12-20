@@ -1,7 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <Compile Update="Forms\FrmAjouterMedecin.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\FrmAjouterPatient.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmMedecins.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmModifierMedecin.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\FrmModifierPatient.cs">

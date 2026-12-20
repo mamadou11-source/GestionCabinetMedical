@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Éléments de solution/">
+    <File Path=".gitignore" />
+  </Folder>
   <Project Path="GestionCabinetMedical.BLL/GestionCabinetMedical.BLL.csproj" />
   <Project Path="GestionCabinetMedical.DAL/GestionCabinetMedical.DAL.csproj" />
   <Project Path="GestionCabinetMedical.UI/GestionCabinetMedical.UI.csproj" />

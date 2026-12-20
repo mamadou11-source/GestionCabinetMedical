@@ -29,5 +29,16 @@ namespace GestionCabinetMedical.UI
             FrmPatients frm = new FrmPatients();
             frm.ShowDialog();
         }
+
+        private void listeDesMédecinsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FrmMedecins frm = new FrmMedecins();
+            frm.ShowDialog();
+        }
+
+        private void FrmMain_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
