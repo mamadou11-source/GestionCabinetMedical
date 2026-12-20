@@ -47,7 +47,7 @@
             // 
             lblTitre.AutoSize = true;
             lblTitre.Font = new Font("Segoe UI", 16F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitre.Location = new Point(12, 9);
+            lblTitre.Location = new Point(44, 9);
             lblTitre.Name = "lblTitre";
             lblTitre.Size = new Size(369, 45);
             lblTitre.TabIndex = 0;

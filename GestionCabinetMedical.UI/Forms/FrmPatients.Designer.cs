@@ -37,6 +37,7 @@
             btnModifier = new Button();
             btnSupprimer = new Button();
             btnActualiser = new Button();
+            btnQuitter = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvPatients).BeginInit();
             SuspendLayout();
             // 
@@ -44,7 +45,7 @@
             // 
             lblTitre.AutoSize = true;
             lblTitre.Font = new Font("Microsoft Sans Serif", 16F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTitre.Location = new Point(12, 9);
+            lblTitre.Location = new Point(256, 9);
             lblTitre.Name = "lblTitre";
             lblTitre.Size = new Size(401, 37);
             lblTitre.TabIndex = 0;
@@ -133,11 +134,22 @@
             btnActualiser.UseVisualStyleBackColor = true;
             btnActualiser.Click += btnActualiser_Click;
             // 
+            // btnQuitter
+            // 
+            btnQuitter.Location = new Point(820, 478);
+            btnQuitter.Name = "btnQuitter";
+            btnQuitter.Size = new Size(146, 54);
+            btnQuitter.TabIndex = 9;
+            btnQuitter.Text = "Quitter";
+            btnQuitter.UseVisualStyleBackColor = true;
+            btnQuitter.Click += btnQuitter_Click;
+            // 
             // FrmPatients
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(978, 544);
+            Controls.Add(btnQuitter);
             Controls.Add(btnActualiser);
             Controls.Add(btnSupprimer);
             Controls.Add(btnModifier);
@@ -167,5 +179,6 @@
         private Button btnModifier;
         private Button btnSupprimer;
         private Button btnActualiser;
+        private Button btnQuitter;
     }
 }

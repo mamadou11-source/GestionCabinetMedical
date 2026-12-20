@@ -43,6 +43,7 @@
             planifierUnRendezvousToolStripMenuItem = new ToolStripMenuItem();
             annulerUnRendezvousToolStripMenuItem = new ToolStripMenuItem();
             lblSousTitre = new Label();
+            btnQuitter = new Button();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -87,6 +88,7 @@
             ajouterUnPatientToolStripMenuItem.Name = "ajouterUnPatientToolStripMenuItem";
             ajouterUnPatientToolStripMenuItem.Size = new Size(257, 34);
             ajouterUnPatientToolStripMenuItem.Text = "Ajouter un patient";
+            ajouterUnPatientToolStripMenuItem.Click += ajouterUnPatientToolStripMenuItem_Click;
             // 
             // médecinsToolStripMenuItem
             // 
@@ -107,6 +109,7 @@
             ajouterUnMédecinToolStripMenuItem.Name = "ajouterUnMédecinToolStripMenuItem";
             ajouterUnMédecinToolStripMenuItem.Size = new Size(269, 34);
             ajouterUnMédecinToolStripMenuItem.Text = "Ajouter un médecin";
+            ajouterUnMédecinToolStripMenuItem.Click += ajouterUnMédecinToolStripMenuItem_Click;
             // 
             // agendaToolStripMenuItem
             // 
@@ -120,12 +123,14 @@
             consulterLagendaToolStripMenuItem.Name = "consulterLagendaToolStripMenuItem";
             consulterLagendaToolStripMenuItem.Size = new Size(261, 34);
             consulterLagendaToolStripMenuItem.Text = "Consulter l'agenda";
+            consulterLagendaToolStripMenuItem.Click += consulterLagendaToolStripMenuItem_Click;
             // 
             // créneauxLibresToolStripMenuItem
             // 
             créneauxLibresToolStripMenuItem.Name = "créneauxLibresToolStripMenuItem";
             créneauxLibresToolStripMenuItem.Size = new Size(261, 34);
             créneauxLibresToolStripMenuItem.Text = "Créneaux libres";
+            créneauxLibresToolStripMenuItem.Click += créneauxLibresToolStripMenuItem_Click_1;
             // 
             // rendezvousToolStripMenuItem1
             // 
@@ -140,12 +145,14 @@
             planifierUnRendezvousToolStripMenuItem.Name = "planifierUnRendezvousToolStripMenuItem";
             planifierUnRendezvousToolStripMenuItem.Size = new Size(304, 34);
             planifierUnRendezvousToolStripMenuItem.Text = "Planifier un rendez-vous";
+            planifierUnRendezvousToolStripMenuItem.Click += planifierUnRendezvousToolStripMenuItem_Click;
             // 
             // annulerUnRendezvousToolStripMenuItem
             // 
             annulerUnRendezvousToolStripMenuItem.Name = "annulerUnRendezvousToolStripMenuItem";
             annulerUnRendezvousToolStripMenuItem.Size = new Size(304, 34);
             annulerUnRendezvousToolStripMenuItem.Text = "Annuler un rendez-vous";
+            annulerUnRendezvousToolStripMenuItem.Click += annulerUnRendezvousToolStripMenuItem_Click;
             // 
             // lblSousTitre
             // 
@@ -157,11 +164,22 @@
             lblSousTitre.TabIndex = 2;
             lblSousTitre.Text = "Bienvenue dans le système de gestion du cabinet médical";
             // 
+            // btnQuitter
+            // 
+            btnQuitter.Location = new Point(931, 516);
+            btnQuitter.Name = "btnQuitter";
+            btnQuitter.Size = new Size(135, 46);
+            btnQuitter.TabIndex = 3;
+            btnQuitter.Text = "Quitter";
+            btnQuitter.UseVisualStyleBackColor = true;
+            btnQuitter.Click += btnQuitter_Click;
+            // 
             // FrmMain
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1078, 594);
+            Controls.Add(btnQuitter);
             Controls.Add(lblSousTitre);
             Controls.Add(lblTitre);
             Controls.Add(menuStrip1);
@@ -194,5 +212,6 @@
         private ToolStripMenuItem planifierUnRendezvousToolStripMenuItem;
         private ToolStripMenuItem annulerUnRendezvousToolStripMenuItem;
         private Label lblSousTitre;
+        private Button btnQuitter;
     }
 }

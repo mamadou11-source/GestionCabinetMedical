@@ -113,5 +113,10 @@ namespace GestionCabinetMedical.UI.Forms
 
             dgvPatients.DataSource = _patientManager.RechercherParNom(nom);
         }
+
+        private void btnQuitter_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

@@ -85,5 +85,10 @@ namespace GestionCabinetMedical.UI.Forms
             ChargerMedecins();
 
         }
+
+        private void btnQuitter_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

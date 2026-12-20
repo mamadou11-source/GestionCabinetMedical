@@ -34,6 +34,7 @@
             btnModifier = new Button();
             btnSupprimer = new Button();
             btnActualiser = new Button();
+            btnQuitter = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvMedecins).BeginInit();
             SuspendLayout();
             // 
@@ -102,11 +103,22 @@
             btnActualiser.UseVisualStyleBackColor = true;
             btnActualiser.Click += btnActualiser_Click;
             // 
+            // btnQuitter
+            // 
+            btnQuitter.Location = new Point(845, 438);
+            btnQuitter.Name = "btnQuitter";
+            btnQuitter.Size = new Size(121, 44);
+            btnQuitter.TabIndex = 6;
+            btnQuitter.Text = "Quitter";
+            btnQuitter.UseVisualStyleBackColor = true;
+            btnQuitter.Click += btnQuitter_Click;
+            // 
             // FrmMedecins
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(978, 494);
+            Controls.Add(btnQuitter);
             Controls.Add(btnActualiser);
             Controls.Add(btnSupprimer);
             Controls.Add(btnModifier);
@@ -129,5 +141,6 @@
         private Button btnModifier;
         private Button btnSupprimer;
         private Button btnActualiser;
+        private Button btnQuitter;
     }
 }
