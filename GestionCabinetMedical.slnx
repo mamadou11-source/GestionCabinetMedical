@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Éléments de solution/">
     <File Path=".gitignore" />
+    <File Path="Information_de_connexion.txt" />
   </Folder>
   <Project Path="GestionCabinetMedical.BLL/GestionCabinetMedical.BLL.csproj" />
   <Project Path="GestionCabinetMedical.DAL/GestionCabinetMedical.DAL.csproj" />

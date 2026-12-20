@@ -117,13 +117,13 @@ namespace GestionCabinetMedical.UI.Forms
 
             btnEnregistrer.Text = "Enregistrer le rendez-vous";
             btnEnregistrer.Location = new Point(230, 565);
-            btnEnregistrer.Size = new Size(260, 48);
+            btnEnregistrer.Size = new Size(300, 48);
 
             // Bouton annuler
             StyliserBouton(btnAnnuler,
                 Color.FromArgb(190, 55, 65), Color.White);
 
-            btnAnnuler.Location = new Point(510, 565);
+            btnAnnuler.Location = new Point(550, 565);
             btnAnnuler.Size = new Size(170, 48);
 
             // Adaptation de la fenêtre

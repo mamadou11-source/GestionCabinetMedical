@@ -361,5 +361,83 @@ namespace GestionCabinetMedical.DAL
                 }
             }
         }
+        // =====================================================
+        // GESTION DE L'AUTHENTIFICATION
+        // =====================================================
+
+        // Enregistre un nouvel utilisateur dans la base de données.
+        public void AjouterUtilisateur(
+            string nomUtilisateur,
+            string motDePasseHash,
+            string role)
+        {
+            using (SqlConnection connection = GetConnection())
+            {
+                connection.Open();
+
+                string sql = @"
+            INSERT INTO Utilisateurs
+            (NomUtilisateur, MotDePasseHash, Role)
+            VALUES
+            (@NomUtilisateur, @MotDePasseHash, @Role)";
+
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@NomUtilisateur", nomUtilisateur);
+                    command.Parameters.AddWithValue("@MotDePasseHash", motDePasseHash);
+                    command.Parameters.AddWithValue("@Role", role);
+
+                    command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        // Recherche un utilisateur par son identifiant.
+        public (string MotDePasseHash, string Role)? ObtenirUtilisateur(
+            string nomUtilisateur)
+        {
+            using (SqlConnection connection = GetConnection())
+            {
+                connection.Open();
+
+                string sql = @"
+            SELECT MotDePasseHash, Role
+            FROM Utilisateurs
+            WHERE NomUtilisateur = @NomUtilisateur";
+
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@NomUtilisateur", nomUtilisateur);
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            return (
+                                reader.GetString(0),
+                                reader.GetString(1)
+                            );
+                        }
+                    }
+                }
+            }
+
+            return null;
+        }
+        // Vérifie si des utilisateurs existent dans la base de données.
+        public int CompterUtilisateurs()
+        {
+            using (SqlConnection connection = GetConnection())
+            {
+                connection.Open();
+
+                string sql = "SELECT COUNT(*) FROM Utilisateurs";
+
+                using (SqlCommand command = new SqlCommand(sql, connection))
+                {
+                    return (int)command.ExecuteScalar();
+                }
+            }
+        }
     }
 }

@@ -16,6 +16,12 @@
     <Compile Update="Forms\FrmAnnulerRendezVous.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\FrmInitialisation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\FrmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\FrmMedecins.cs">
       <SubType>Form</SubType>
     </Compile>

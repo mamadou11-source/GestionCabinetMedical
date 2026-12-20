@@ -18,6 +18,8 @@ namespace GestionCabinetMedical.UI
         private readonly PatientManager patientManager = new PatientManager();
         private readonly MedecinManager medecinManager = new MedecinManager();
         private readonly RendezVousManager rendezVousManager = new RendezVousManager();
+        // Indique si l'utilisateur souhaite se déconnecter.
+        public bool DeconnexionDemandee { get; private set; } = false;
 
         // Contrôles de la date et de l'heure.
         private Label? lblDateHeure;
@@ -65,7 +67,7 @@ namespace GestionCabinetMedical.UI
             Panel sidebar = new Panel
             {
                 Dock = DockStyle.Left,
-                Width = 245,
+                Width = 275,
                 BackColor = bleuFonce
             };
 
@@ -137,10 +139,13 @@ namespace GestionCabinetMedical.UI
             AjouterBoutonMenu(sidebar, "◷   Rendez-vous", 465,
                 () => OuvrirFormulaire(new FrmRendezVous()));
 
+            AjouterBoutonMenu(sidebar, "✖   Annuler un RDV", 520,
+                () => OuvrirFormulaire(new FrmAnnulerRendezVous()));
+
             // Séparateur au-dessus du bouton Quitter.
             Panel ligne = new Panel
             {
-                Location = new Point(20, 535),
+                Location = new Point(20, 590),
                 Size = new Size(205, 1),
                 BackColor = Color.FromArgb(65, 85, 110)
             };
@@ -150,7 +155,7 @@ namespace GestionCabinetMedical.UI
             Button btnQuitterMenu = new Button
             {
                 Text = "⏻   Quitter l'application",
-                Location = new Point(15, 565),
+                Location = new Point(15, 610),
                 Size = new Size(215, 48),
                 BackColor = Color.FromArgb(190, 55, 65),
                 ForeColor = Color.White,
@@ -162,6 +167,37 @@ namespace GestionCabinetMedical.UI
             btnQuitterMenu.FlatAppearance.BorderSize = 0;
             btnQuitterMenu.Click += (s, e) => Close();
             sidebar.Controls.Add(btnQuitterMenu);
+            // Bouton de déconnexion.
+            Button btnDeconnexion = new Button
+            {
+                Text = "↪   Déconnexion",
+                Location = new Point(15, 665),
+                Size = new Size(215, 45),
+                BackColor = Color.FromArgb(45, 115, 190),
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand
+            };
+
+            btnDeconnexion.FlatAppearance.BorderSize = 0;
+
+            btnDeconnexion.Click += (s, e) =>
+            {
+                DialogResult resultat = MessageBox.Show(
+                    "Voulez-vous vraiment vous déconnecter ?",
+                    "Confirmation",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (resultat == DialogResult.Yes)
+                {
+                    DeconnexionDemandee = true;
+                    Close();
+                }
+            };
+
+            sidebar.Controls.Add(btnDeconnexion);
 
             // ---------------------------------------------------------
             // ZONE PRINCIPALE
@@ -528,7 +564,7 @@ namespace GestionCabinetMedical.UI
             {
                 Text = texteBouton,
                 Location = new Point(15, y),
-                Size = new Size(215, 45),
+                Size = new Size(245, 45),
                 BackColor = bleuFonce,
                 ForeColor = Color.FromArgb(225, 235, 245),
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
