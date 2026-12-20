@@ -3,6 +3,7 @@ using GestionCabinetMedical.BLL.Models;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
+using System.IO;
 
 namespace GestionCabinetMedical.UI.Forms
 {
@@ -31,15 +32,42 @@ namespace GestionCabinetMedical.UI.Forms
             MinimumSize = new Size(950, 600);
             StartPosition = FormStartPosition.CenterScreen;
 
+            // Titre centré dans l'espace disponible à droite du logo
             label1.Text = "GESTION DES MÉDECINS";
             label1.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
             label1.ForeColor = Color.White;
             label1.BackColor = bleuFonce;
-            label1.TextAlign = ContentAlignment.MiddleLeft;
-            label1.Location = new Point(0, 0);
-            label1.Size = new Size(ClientSize.Width, 85);
+            label1.TextAlign = ContentAlignment.MiddleCenter;
+            label1.Location = new Point(150, 0);
+            label1.Size = new Size(ClientSize.Width - 150, 85);
             label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
+            // Logo du cabinet médical
+            PictureBox logo = new PictureBox
+            {
+                Location = new Point(15, 5),
+                Size = new Size(135, 75),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                BackColor = Color.Transparent
+            };
+
+            string cheminLogo = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Image",
+                "logo.png");
+
+            if (File.Exists(cheminLogo))
+            {
+                using (Image image = Image.FromFile(cheminLogo))
+                {
+                    logo.Image = new Bitmap(image);
+                }
+            }
+
+            Controls.Add(logo);
+            logo.BringToFront();
+
+            // Tableau des médecins
             dgvMedecins.Location = new Point(35, 125);
             dgvMedecins.Size = new Size(ClientSize.Width - 70, 390);
             dgvMedecins.Anchor = AnchorStyles.Top | AnchorStyles.Bottom |
@@ -67,6 +95,7 @@ namespace GestionCabinetMedical.UI.Forms
             dgvMedecins.RowTemplate.Height = 38;
             dgvMedecins.GridColor = Color.FromArgb(225, 230, 238);
 
+            // Boutons
             StyliserBouton(btnAjouter, Color.FromArgb(28, 150, 125), Color.White);
             StyliserBouton(btnModifier, bleu, Color.White);
             StyliserBouton(btnSupprimer, Color.FromArgb(190, 55, 65), Color.White);
@@ -89,7 +118,7 @@ namespace GestionCabinetMedical.UI.Forms
 
             Resize += (s, e) =>
             {
-                label1.Width = ClientSize.Width;
+                label1.Width = ClientSize.Width - 150;
                 dgvMedecins.Width = ClientSize.Width - 70;
                 dgvMedecins.Height = ClientSize.Height - 215;
                 btnQuitter.Location = new Point(ClientSize.Width - 165, 550);

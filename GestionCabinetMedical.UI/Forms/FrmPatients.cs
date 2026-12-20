@@ -3,6 +3,7 @@ using GestionCabinetMedical.BLL.Models;
 using System;
 using System.Drawing;
 using System.Windows.Forms;
+using System.IO;
 
 namespace GestionCabinetMedical.UI.Forms
 {
@@ -30,16 +31,42 @@ namespace GestionCabinetMedical.UI.Forms
             MinimumSize = new Size(950, 600);
             StartPosition = FormStartPosition.CenterScreen;
 
+            // Bandeau du titre : espace réservé au logo à gauche
             lblTitre.Text = "GESTION DES PATIENTS";
             lblTitre.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
             lblTitre.ForeColor = Color.White;
             lblTitre.BackColor = bleuFonce;
-            lblTitre.TextAlign = ContentAlignment.MiddleLeft;
-            lblTitre.Location = new Point(0, 0);
-            lblTitre.Size = new Size(1100, 85);
-            lblTitre.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblTitre.TextAlign = ContentAlignment.MiddleCenter;
+            lblTitre.Location = new Point(150, 0);
+            lblTitre.Size = new Size(ClientSize.Width - 150, 85);
             lblTitre.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
+            // Logo du cabinet médical
+            PictureBox logo = new PictureBox
+            {
+                Location = new Point(15, 5),
+                Size = new Size(135, 75),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                BackColor = Color.Transparent
+            };
+
+            string cheminLogo = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Image",
+                "logo.png");
+
+            if (File.Exists(cheminLogo))
+            {
+                using (Image image = Image.FromFile(cheminLogo))
+                {
+                    logo.Image = new Bitmap(image);
+                }
+            }
+
+            Controls.Add(logo);
+            logo.BringToFront();
+
+            // Recherche
             lblRecherche.Text = "Rechercher un patient par nom";
             lblRecherche.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblRecherche.ForeColor = bleuFonce;
@@ -54,6 +81,7 @@ namespace GestionCabinetMedical.UI.Forms
             btnRechercher.Size = new Size(140, 40);
             btnRechercher.Text = "Rechercher";
 
+            // Tableau des patients
             dgvPatients.Location = new Point(35, 205);
             dgvPatients.Size = new Size(ClientSize.Width - 70, 320);
             dgvPatients.Anchor = AnchorStyles.Top | AnchorStyles.Bottom |
@@ -77,6 +105,7 @@ namespace GestionCabinetMedical.UI.Forms
             dgvPatients.RowTemplate.Height = 38;
             dgvPatients.GridColor = Color.FromArgb(225, 230, 238);
 
+            // Boutons
             StyliserBouton(btnAjouter, Color.FromArgb(28, 150, 125), Color.White);
             StyliserBouton(btnModifier, bleu, Color.White);
             StyliserBouton(btnSupprimer, Color.FromArgb(190, 55, 65), Color.White);
@@ -99,7 +128,7 @@ namespace GestionCabinetMedical.UI.Forms
 
             Resize += (s, e) =>
             {
-                lblTitre.Width = ClientSize.Width;
+                lblTitre.Width = ClientSize.Width - 150;
                 dgvPatients.Width = ClientSize.Width - 70;
                 dgvPatients.Height = ClientSize.Height - 285;
                 btnQuitter.Location = new Point(ClientSize.Width - 165, 550);

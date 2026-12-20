@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using GestionCabinetMedical.BLL.Models;
@@ -32,15 +33,42 @@ namespace GestionCabinetMedical.UI.Forms
             MinimumSize = new Size(1000, 620);
             StartPosition = FormStartPosition.CenterScreen;
 
+            // Titre
             lblTitre.Text = "AGENDA DES RENDEZ-VOUS";
             lblTitre.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
             lblTitre.ForeColor = Color.White;
             lblTitre.BackColor = bleuFonce;
-            lblTitre.TextAlign = ContentAlignment.MiddleLeft;
-            lblTitre.Location = new Point(0, 0);
-            lblTitre.Size = new Size(ClientSize.Width, 85);
+            lblTitre.TextAlign = ContentAlignment.MiddleCenter;
+            lblTitre.Location = new Point(150, 0);
+            lblTitre.Size = new Size(ClientSize.Width - 150, 85);
             lblTitre.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
+            // Logo
+            PictureBox logo = new PictureBox
+            {
+                Location = new Point(15, 5),
+                Size = new Size(135, 75),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                BackColor = Color.Transparent
+            };
+
+            string cheminLogo = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Image",
+                "logo.png");
+
+            if (File.Exists(cheminLogo))
+            {
+                using (Image image = Image.FromFile(cheminLogo))
+                {
+                    logo.Image = new Bitmap(image);
+                }
+            }
+
+            Controls.Add(logo);
+            logo.BringToFront();
+
+            // Médecin
             lblMedecin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblMedecin.ForeColor = bleuFonce;
             lblMedecin.Location = new Point(35, 115);
@@ -49,6 +77,7 @@ namespace GestionCabinetMedical.UI.Forms
             cmbMedecin.Location = new Point(35, 145);
             cmbMedecin.Size = new Size(260, 35);
 
+            // Date
             lblDate.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblDate.ForeColor = bleuFonce;
             lblDate.Location = new Point(330, 115);
@@ -57,21 +86,25 @@ namespace GestionCabinetMedical.UI.Forms
             dtpDate.Location = new Point(330, 145);
             dtpDate.Size = new Size(230, 35);
 
+            // Bouton rechercher
             StyliserBouton(btnRechercher, bleu, Color.White);
             btnRechercher.Text = "Afficher l'agenda";
             btnRechercher.Location = new Point(590, 143);
             btnRechercher.Size = new Size(155, 42);
 
+            // Bouton créneaux libres
             StyliserBouton(btnCreneauxLibres,
                 Color.FromArgb(28, 150, 125), Color.White);
             btnCreneauxLibres.Location = new Point(35, 200);
             btnCreneauxLibres.Size = new Size(210, 42);
 
+            // Bouton export CSV
             StyliserBouton(btnExporterCSV,
                 Color.FromArgb(125, 90, 190), Color.White);
             btnExporterCSV.Location = new Point(265, 200);
             btnExporterCSV.Size = new Size(175, 42);
 
+            // Tableau
             dgvAgenda.Location = new Point(35, 270);
             dgvAgenda.Size = new Size(ClientSize.Width - 70, 330);
             dgvAgenda.Anchor = AnchorStyles.Top | AnchorStyles.Bottom |
@@ -98,17 +131,21 @@ namespace GestionCabinetMedical.UI.Forms
             dgvAgenda.RowTemplate.Height = 38;
             dgvAgenda.GridColor = Color.FromArgb(225, 230, 238);
 
+            // Bouton quitter
             StyliserBouton(btnQuitter, bleuFonce, Color.White);
             btnQuitter.Size = new Size(130, 42);
             btnQuitter.Location = new Point(ClientSize.Width - 165, 625);
             btnQuitter.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
 
+            // Adaptation à la taille de la fenêtre
             Resize += (s, e) =>
             {
-                lblTitre.Width = ClientSize.Width;
+                lblTitre.Width = ClientSize.Width - 150;
                 dgvAgenda.Width = ClientSize.Width - 70;
                 dgvAgenda.Height = ClientSize.Height - 350;
-                btnQuitter.Location = new Point(ClientSize.Width - 165,
+
+                btnQuitter.Location = new Point(
+                    ClientSize.Width - 165,
                     ClientSize.Height - 65);
             };
         }

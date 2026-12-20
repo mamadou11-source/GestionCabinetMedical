@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 using GestionCabinetMedical.BLL.Models;
 using GestionCabinetMedical.BLL.Managers;
@@ -34,15 +35,42 @@ namespace GestionCabinetMedical.UI.Forms
             MinimumSize = new Size(750, 650);
             StartPosition = FormStartPosition.CenterParent;
 
+            // Titre
             lblTitre.Text = "PLANIFIER UN RENDEZ-VOUS";
             lblTitre.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
             lblTitre.ForeColor = Color.White;
             lblTitre.BackColor = bleuFonce;
-            lblTitre.TextAlign = ContentAlignment.MiddleLeft;
-            lblTitre.Location = new Point(0, 0);
-            lblTitre.Size = new Size(ClientSize.Width, 85);
+            lblTitre.TextAlign = ContentAlignment.MiddleCenter;
+            lblTitre.Location = new Point(150, 0);
+            lblTitre.Size = new Size(ClientSize.Width - 150, 85);
             lblTitre.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
+            // Logo
+            PictureBox logo = new PictureBox
+            {
+                Location = new Point(15, 5),
+                Size = new Size(135, 75),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                BackColor = Color.Transparent
+            };
+
+            string cheminLogo = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Image",
+                "logo.png");
+
+            if (File.Exists(cheminLogo))
+            {
+                using (Image image = Image.FromFile(cheminLogo))
+                {
+                    logo.Image = new Bitmap(image);
+                }
+            }
+
+            Controls.Add(logo);
+            logo.BringToFront();
+
+            // Labels
             StyliserLabel(lblPatient);
             StyliserLabel(lblMedecin);
             StyliserLabel(lblDateHeure);
@@ -55,6 +83,7 @@ namespace GestionCabinetMedical.UI.Forms
             lblDuree.Location = new Point(45, 365);
             lblMotif.Location = new Point(45, 445);
 
+            // Listes déroulantes
             StyliserCombo(cmbPatient);
             StyliserCombo(cmbMedecin);
 
@@ -63,15 +92,18 @@ namespace GestionCabinetMedical.UI.Forms
             cmbPatient.Size = new Size(450, 38);
             cmbMedecin.Size = new Size(450, 38);
 
+            // Date et heure
             dtpDateHeure.Font = new Font("Segoe UI", 10F);
             dtpDateHeure.Location = new Point(230, 280);
             dtpDateHeure.Size = new Size(300, 38);
 
+            // Durée
             nudDuree.Font = new Font("Segoe UI", 11F);
             nudDuree.Location = new Point(230, 360);
             nudDuree.Size = new Size(150, 38);
             nudDuree.BackColor = Color.White;
 
+            // Motif
             txtMotif.Font = new Font("Segoe UI", 10F);
             txtMotif.Location = new Point(230, 440);
             txtMotif.Size = new Size(450, 90);
@@ -79,6 +111,7 @@ namespace GestionCabinetMedical.UI.Forms
             txtMotif.ScrollBars = ScrollBars.Vertical;
             txtMotif.BorderStyle = BorderStyle.FixedSingle;
 
+            // Bouton enregistrer
             StyliserBouton(btnEnregistrer,
                 Color.FromArgb(28, 150, 125), Color.White);
 
@@ -86,15 +119,17 @@ namespace GestionCabinetMedical.UI.Forms
             btnEnregistrer.Location = new Point(230, 565);
             btnEnregistrer.Size = new Size(260, 48);
 
+            // Bouton annuler
             StyliserBouton(btnAnnuler,
                 Color.FromArgb(190, 55, 65), Color.White);
 
             btnAnnuler.Location = new Point(510, 565);
             btnAnnuler.Size = new Size(170, 48);
 
+            // Adaptation de la fenêtre
             Resize += (s, e) =>
             {
-                lblTitre.Width = ClientSize.Width;
+                lblTitre.Width = ClientSize.Width - 150;
             };
         }
 

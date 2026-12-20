@@ -1,4 +1,6 @@
+using System;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 using GestionCabinetMedical.UI.Forms;
 
@@ -35,7 +37,6 @@ namespace GestionCabinetMedical.UI
             menuStrip1.Renderer = new ToolStripProfessionalRenderer(
                 new CouleursMenu(bleuFonce, bleu));
 
-            // Titres existants
             lblTitre.Visible = false;
             lblSousTitre.Visible = false;
 
@@ -51,21 +52,54 @@ namespace GestionCabinetMedical.UI
             tableau.BringToFront();
             menuStrip1.BringToFront();
 
+            // Logo
+            PictureBox logo = new PictureBox
+            {
+                Location = new Point(38, 35),
+                Size = new Size(125, 95),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                BackColor = Color.Transparent
+            };
+
+            string cheminLogo = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Image",
+                "logo.png");
+
+            if (File.Exists(cheminLogo))
+            {
+                using (Image image = Image.FromFile(cheminLogo))
+                {
+                    logo.Image = new Bitmap(image);
+                }
+            }
+            else
+            {
+                MessageBox.Show(
+                    "Le fichier du logo est introuvable :\n" + cheminLogo,
+                    "Logo introuvable",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+
+            tableau.Controls.Add(logo);
+
+            // Titre
             Label titre = new Label
             {
-                Text = "Tableau de bord",
+                Text = "Cabinet Médical",
                 Font = new Font("Segoe UI", 25F, FontStyle.Bold),
                 ForeColor = bleuFonce,
-                Location = new Point(35, 45),
+                Location = new Point(180, 45),
                 AutoSize = true
             };
 
             Label sousTitre = new Label
             {
-                Text = "Bienvenue dans votre espace de gestion médicale.",
+                Text = "Gestion des patients, médecins et rendez-vous",
                 Font = new Font("Segoe UI", 11F),
                 ForeColor = Color.FromArgb(110, 120, 135),
-                Location = new Point(38, 105),
+                Location = new Point(183, 105),
                 AutoSize = true
             };
 

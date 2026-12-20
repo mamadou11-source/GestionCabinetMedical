@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 using GestionCabinetMedical.BLL.Models;
 using GestionCabinetMedical.BLL.Managers;
@@ -28,15 +29,42 @@ namespace GestionCabinetMedical.UI.Forms
             MinimumSize = new Size(650, 450);
             StartPosition = FormStartPosition.CenterParent;
 
+            // Titre
             lblTitre.Text = "AJOUTER UN MÉDECIN";
             lblTitre.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
             lblTitre.ForeColor = Color.White;
             lblTitre.BackColor = bleuFonce;
-            lblTitre.TextAlign = ContentAlignment.MiddleLeft;
-            lblTitre.Location = new Point(0, 0);
-            lblTitre.Size = new Size(ClientSize.Width, 85);
+            lblTitre.TextAlign = ContentAlignment.MiddleCenter;
+            lblTitre.Location = new Point(150, 0);
+            lblTitre.Size = new Size(ClientSize.Width - 150, 85);
             lblTitre.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
+            // Logo
+            PictureBox logo = new PictureBox
+            {
+                Location = new Point(15, 5),
+                Size = new Size(135, 75),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                BackColor = Color.Transparent
+            };
+
+            string cheminLogo = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Image",
+                "logo.png");
+
+            if (File.Exists(cheminLogo))
+            {
+                using (Image image = Image.FromFile(cheminLogo))
+                {
+                    logo.Image = new Bitmap(image);
+                }
+            }
+
+            Controls.Add(logo);
+            logo.BringToFront();
+
+            // Labels
             StyliserLabel(lblNom);
             StyliserLabel(lblPrenom);
             StyliserLabel(lblSpecialite);
@@ -45,6 +73,7 @@ namespace GestionCabinetMedical.UI.Forms
             lblPrenom.Location = new Point(45, 225);
             lblSpecialite.Location = new Point(45, 305);
 
+            // Champs
             StyliserChamp(txtNom);
             StyliserChamp(txtPrenom);
             StyliserChamp(txtSpecialite);
@@ -57,6 +86,7 @@ namespace GestionCabinetMedical.UI.Forms
             txtPrenom.Size = new Size(400, 35);
             txtSpecialite.Size = new Size(400, 35);
 
+            // Bouton enregistrer
             StyliserBouton(btnEnregistrer,
                 Color.FromArgb(28, 150, 125), Color.White);
 
@@ -64,15 +94,17 @@ namespace GestionCabinetMedical.UI.Forms
             btnEnregistrer.Size = new Size(190, 48);
             btnEnregistrer.Text = "Enregistrer";
 
+            // Bouton annuler
             StyliserBouton(btnAnnuler,
                 Color.FromArgb(190, 55, 65), Color.White);
 
             btnAnnuler.Location = new Point(440, 390);
             btnAnnuler.Size = new Size(190, 48);
 
+            // Adaptation à la taille de la fenêtre
             Resize += (s, e) =>
             {
-                lblTitre.Width = ClientSize.Width;
+                lblTitre.Width = ClientSize.Width - 150;
             };
         }
 

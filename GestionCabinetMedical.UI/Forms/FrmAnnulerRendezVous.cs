@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Drawing;
+using System.IO;
 using System.Windows.Forms;
 using GestionCabinetMedical.BLL.Models;
 using GestionCabinetMedical.BLL.Managers;
@@ -31,15 +32,42 @@ namespace GestionCabinetMedical.UI.Forms
             MinimumSize = new Size(950, 600);
             StartPosition = FormStartPosition.CenterParent;
 
+            // Titre
             lblTitre.Text = "ANNULER UN RENDEZ-VOUS";
             lblTitre.Font = new Font("Segoe UI", 21F, FontStyle.Bold);
             lblTitre.ForeColor = Color.White;
             lblTitre.BackColor = bleuFonce;
-            lblTitre.TextAlign = ContentAlignment.MiddleLeft;
-            lblTitre.Location = new Point(0, 0);
-            lblTitre.Size = new Size(ClientSize.Width, 85);
+            lblTitre.TextAlign = ContentAlignment.MiddleCenter;
+            lblTitre.Location = new Point(150, 0);
+            lblTitre.Size = new Size(ClientSize.Width - 150, 85);
             lblTitre.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
+            // Logo
+            PictureBox logo = new PictureBox
+            {
+                Location = new Point(15, 5),
+                Size = new Size(135, 75),
+                SizeMode = PictureBoxSizeMode.Zoom,
+                BackColor = Color.Transparent
+            };
+
+            string cheminLogo = Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Image",
+                "logo.png");
+
+            if (File.Exists(cheminLogo))
+            {
+                using (Image image = Image.FromFile(cheminLogo))
+                {
+                    logo.Image = new Bitmap(image);
+                }
+            }
+
+            Controls.Add(logo);
+            logo.BringToFront();
+
+            // Médecin
             lblMedecin.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblMedecin.ForeColor = bleuFonce;
             lblMedecin.Location = new Point(35, 120);
@@ -49,6 +77,7 @@ namespace GestionCabinetMedical.UI.Forms
             cmbMedecin.Size = new Size(270, 38);
             cmbMedecin.FlatStyle = FlatStyle.Flat;
 
+            // Date
             lblDate.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblDate.ForeColor = bleuFonce;
             lblDate.Location = new Point(350, 120);
@@ -57,6 +86,7 @@ namespace GestionCabinetMedical.UI.Forms
             dtpDate.Location = new Point(350, 150);
             dtpDate.Size = new Size(250, 35);
 
+            // Tableau
             dgvRendezVous.Location = new Point(35, 220);
             dgvRendezVous.Size = new Size(ClientSize.Width - 70, 300);
             dgvRendezVous.Anchor = AnchorStyles.Top | AnchorStyles.Bottom |
@@ -84,22 +114,23 @@ namespace GestionCabinetMedical.UI.Forms
             dgvRendezVous.RowTemplate.Height = 38;
             dgvRendezVous.GridColor = Color.FromArgb(225, 230, 238);
 
+            // Bouton rechercher
             StyliserBouton(btnRechercher, bleu, Color.White);
             btnRechercher.Text = "Afficher les rendez-vous";
             btnRechercher.Location = new Point(35, 550);
             btnRechercher.Size = new Size(260, 50);
-            btnRechercher.Text = "Afficher les rendez-vous";
 
+            // Bouton annuler
             StyliserBouton(btnAnnulerRendezVous,
                 Color.FromArgb(190, 55, 65), Color.White);
             btnAnnulerRendezVous.Text = "Annuler le rendez-vous";
             btnAnnulerRendezVous.Location = new Point(315, 550);
             btnAnnulerRendezVous.Size = new Size(270, 50);
-            btnAnnulerRendezVous.Text = "Annuler le rendez-vous";
 
+            // Adaptation à la taille de la fenêtre
             Resize += (s, e) =>
             {
-                lblTitre.Width = ClientSize.Width;
+                lblTitre.Width = ClientSize.Width - 150;
                 dgvRendezVous.Width = ClientSize.Width - 70;
                 dgvRendezVous.Height = ClientSize.Height - 300;
             };

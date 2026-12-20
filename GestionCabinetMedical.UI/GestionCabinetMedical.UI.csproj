@@ -12,4 +12,10 @@
     <ProjectReference Include="..\GestionCabinetMedical.BLL\GestionCabinetMedical.BLL.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="Image\logo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>
