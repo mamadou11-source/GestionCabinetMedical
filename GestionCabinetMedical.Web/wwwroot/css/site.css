@@ -1,0 +1,278 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+/* Animation d'apparition */
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation de la bannière */
+@keyframes apparitionBanniere {
+    from {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Bannière principale */
+.container > .p-5 {
+    animation: apparitionBanniere 0.8s ease-out;
+}
+
+/* Animation des cartes */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: apparition 0.8s ease-out both;
+}
+
+.row .col-md-4:nth-child(1) .card {
+    animation-delay: 0.2s;
+}
+
+.row .col-md-4:nth-child(2) .card {
+    animation-delay: 0.4s;
+}
+
+.row .col-md-4:nth-child(3) .card {
+    animation-delay: 0.6s;
+}
+
+/* Survol des cartes */
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Animation des boutons */
+.btn {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+    }
+
+/* Respect des préférences de réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* Animation des icônes au survol */
+@keyframes rebondIcone {
+    0% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-12px);
+    }
+
+    60% {
+        transform: translateY(0);
+    }
+
+    80% {
+        transform: translateY(-5px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.card:hover .card-body span {
+    display: inline-block;
+    animation: rebondIcone 0.6s ease;
+}
+/* Page patients */
+.patient-page {
+    animation: apparition 0.7s ease-out;
+}
+
+/* En-tête */
+.patient-header {
+    animation: apparition 0.6s ease-out;
+}
+
+.patient-icon {
+    font-size: 55px;
+    background: #eaf2ff;
+    padding: 12px 22px;
+    border-radius: 18px;
+    transition: transform 0.3s ease;
+}
+
+    .patient-icon:hover {
+        transform: scale(1.12) rotate(5deg);
+    }
+
+/* Recherche */
+.patient-search {
+    border-radius: 14px;
+    animation: apparition 0.8s ease-out;
+}
+
+    .patient-search .form-control {
+        padding: 12px;
+        border-radius: 8px 0 0 8px;
+    }
+
+    .patient-search .btn {
+        border-radius: 0 8px 8px 0;
+    }
+
+/* Tableau */
+.patient-table {
+    border-radius: 14px;
+    overflow: hidden;
+    animation: apparition 1s ease-out;
+}
+
+    .patient-table table tbody tr {
+        transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+        .patient-table table tbody tr:hover {
+            background-color: #eaf2ff;
+        }
+
+    .patient-table th {
+        white-space: nowrap;
+        padding: 15px;
+    }
+
+    .patient-table td {
+        padding: 14px;
+    }
+/* Page rendez-vous */
+.rendezvous-page {
+    animation: apparition 0.7s ease-out;
+}
+
+/* Icône */
+.rdv-icon {
+    font-size: 55px;
+    background: #eaf2ff;
+    padding: 12px 22px;
+    border-radius: 18px;
+    transition: transform 0.3s ease;
+}
+
+    .rdv-icon:hover {
+        transform: scale(1.12) rotate(5deg);
+    }
+
+/* Filtres */
+.rdv-filter {
+    border-radius: 14px;
+    animation: apparition 0.8s ease-out;
+}
+
+    .rdv-filter .form-control,
+    .rdv-filter .form-select {
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+/* Tableau */
+.rdv-table {
+    border-radius: 14px;
+    overflow: hidden;
+    animation: apparition 1s ease-out;
+}
+
+    .rdv-table table tbody tr {
+        transition: background-color 0.25s ease;
+    }
+
+        .rdv-table table tbody tr:hover {
+            background-color: #eaf2ff;
+        }
+
+    .rdv-table th {
+        white-space: nowrap;
+        padding: 15px;
+    }
+
+    .rdv-table td {
+        padding: 14px;
+    }
+/* Page créneaux */
+.creneaux-page {
+    animation: apparition 0.7s ease-out;
+}
+
+.creneaux-icon {
+    font-size: 55px;
+    background: #eaf2ff;
+    padding: 12px 22px;
+    border-radius: 18px;
+}
+
+/* Informations */
+.creneaux-infos {
+    border-radius: 14px;
+    animation: apparition 0.8s ease-out;
+}
+
+/* Cartes des créneaux */
+.creneau-card {
+    border-radius: 14px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: apparition 0.8s ease-out both;
+}
+
+    .creneau-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 25px rgba(13, 110, 253, 0.2) !important;
+    }
+
+.creneau-horloge {
+    font-size: 35px;
+    transition: transform 0.3s ease;
+}
+
+.creneau-card:hover .creneau-horloge {
+    transform: rotate(15deg) scale(1.15);
+}
+
+.creneau-card .btn {
+    transition: all 0.3s ease;
+}

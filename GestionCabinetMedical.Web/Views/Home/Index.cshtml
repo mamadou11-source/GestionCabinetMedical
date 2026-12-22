@@ -1,0 +1,140 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<div class="container mt-4">
+
+    <!-- Présentation -->
+    <div class="p-5 mb-4 rounded-3 text-white shadow"
+         style="background: linear-gradient(135deg, #0d6efd, #084298);">
+
+        <div class="container-fluid py-3">
+
+            <h1 class="display-5 fw-bold">
+                Bienvenue au Cabinet Médical
+            </h1>
+
+            <p class="fs-5 mt-3">
+                Gérez facilement les patients, les médecins et les rendez-vous
+                depuis votre espace de gestion.
+            </p>
+
+            <a asp-controller="Rendezvous"
+               asp-action="Index"
+               class="btn btn-light btn-lg mt-3">
+                Consulter les rendez-vous
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Cartes principales -->
+    <div class="row g-4 mt-2">
+
+        <!-- Patients -->
+        <div class="col-md-4">
+
+            <div class="card h-100 shadow-sm border-0">
+
+                <div class="card-body text-center p-4">
+
+                    <div class="mb-3">
+                        <span style="font-size: 45px;">👥</span>
+                    </div>
+
+                    <h4 class="card-title">Patients</h4>
+
+                    <p class="text-muted">
+                        Consultez la liste des patients et recherchez
+                        facilement leurs informations.
+                    </p>
+
+                    <a asp-controller="Patients"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        Gérer les patients
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Rendez-vous -->
+        <div class="col-md-4">
+
+            <div class="card h-100 shadow-sm border-0">
+
+                <div class="card-body text-center p-4">
+
+                    <div class="mb-3">
+                        <span style="font-size: 45px;">📅</span>
+                    </div>
+
+                    <h4 class="card-title">Rendez-vous</h4>
+
+                    <p class="text-muted">
+                        Consultez les agendas et les créneaux disponibles
+                        pour organiser les consultations.
+                    </p>
+
+                    <a asp-controller="Rendezvous"
+                       asp-action="Index"
+                       class="btn btn-success">
+                        Gérer les rendez-vous
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Médecins -->
+        <div class="col-md-4">
+
+            <div class="card h-100 shadow-sm border-0">
+
+                <div class="card-body text-center p-4">
+
+                    <div class="mb-3">
+                        <span style="font-size: 45px;">🩺</span>
+                    </div>
+
+                    <h4 class="card-title">Médecins</h4>
+
+                    <p class="text-muted">
+                        Consultez les médecins du cabinet et leurs
+                        spécialités médicales.
+                    </p>
+
+                    <a asp-controller="Rendezvous"
+                       asp-action="Index"
+                       class="btn btn-info text-white">
+                        Consulter les médecins
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Informations -->
+    <div class="alert alert-light border shadow-sm mt-5 p-4">
+
+        <h5 class="fw-bold">Espace de gestion du cabinet</h5>
+
+        <p class="mb-0 text-muted">
+            Cette plateforme permet de centraliser la gestion des patients
+            et des rendez-vous afin de faciliter le travail quotidien
+            du personnel médical.
+        </p>
+
+    </div>
+
+</div>

@@ -3,7 +3,9 @@
     <File Path=".gitignore" />
     <File Path="Information_de_connexion.txt" />
   </Folder>
+  <Project Path="GestionCabinetMedical.API/GestionCabinetMedical.API.csproj" Id="b5ce455b-3024-42d4-9dc9-b01ac3bce3e6" />
   <Project Path="GestionCabinetMedical.BLL/GestionCabinetMedical.BLL.csproj" />
   <Project Path="GestionCabinetMedical.DAL/GestionCabinetMedical.DAL.csproj" />
   <Project Path="GestionCabinetMedical.UI/GestionCabinetMedical.UI.csproj" />
+  <Project Path="GestionCabinetMedical.Web/GestionCabinetMedical.Web.csproj" Id="02ffa08c-5f6a-465f-affd-9675a322942b" />
 </Solution>

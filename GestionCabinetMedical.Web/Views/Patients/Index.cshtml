@@ -1,0 +1,59 @@
+﻿@model List<GestionCabinetMedical.BLL.Models.Patient>
+
+@{
+    ViewData["Title"] = "Liste des patients";
+}
+
+<div class="container mt-4">
+
+    <h2 class="fw-bold text-primary">Gestion des patients</h2>
+
+    <form asp-controller="Patients" asp-action="Index" method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text"
+                   name="recherche"
+                   value="@ViewBag.Recherche"
+                   class="form-control"
+                   placeholder="Rechercher un patient par son nom..." />
+
+            <button type="submit" class="btn btn-primary">
+                Rechercher
+            </button>
+        </div>
+    </form>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Identifiant</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Date de naissance</th>
+                <th>Téléphone</th>
+                <th>Courriel</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var patient in Model)
+            {
+                <tr>
+                    <td>@patient.IdPatient</td>
+                    <td>@patient.Nom</td>
+                    <td>@patient.Prenom</td>
+                    <td>@patient.DateNaissance.ToString("dd/MM/yyyy")</td>
+                    <td>@patient.Telephone</td>
+                    <td>@patient.Courriel</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Aucun patient trouvé.
+        </div>
+    }
+
+</div>

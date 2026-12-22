@@ -18,9 +18,15 @@ namespace GestionCabinetMedical.UI.Forms
         private readonly Color bleu = Color.FromArgb(45, 115, 190);
         private readonly Color fond = Color.FromArgb(244, 247, 251);
 
+        // Contrôles du statut
+        private Label lblStatut;
+        private TextBox txtStatut;
+
         public FrmRendezVous()
         {
             InitializeComponent();
+
+            // Initialisation de l'interface
             AppliquerDesign();
             ChargerPatients();
             ChargerMedecins();
@@ -31,8 +37,8 @@ namespace GestionCabinetMedical.UI.Forms
             BackColor = fond;
             Font = new Font("Segoe UI", 10F);
             Text = "Cabinet Médical | Planification d'un rendez-vous";
-            Size = new Size(850, 700);
-            MinimumSize = new Size(750, 650);
+            Size = new Size(850, 750);
+            MinimumSize = new Size(750, 700);
             StartPosition = FormStartPosition.CenterParent;
 
             // Titre
@@ -111,19 +117,44 @@ namespace GestionCabinetMedical.UI.Forms
             txtMotif.ScrollBars = ScrollBars.Vertical;
             txtMotif.BorderStyle = BorderStyle.FixedSingle;
 
+            // Statut automatique et non modifiable
+            lblStatut = new Label
+            {
+                Text = "Statut :",
+                Location = new Point(45, 555),
+                Size = new Size(150, 30)
+            };
+
+            StyliserLabel(lblStatut);
+
+            txtStatut = new TextBox
+            {
+                Text = "Planifié",
+                Location = new Point(230, 550),
+                Size = new Size(200, 35),
+                ReadOnly = true,
+                BackColor = Color.White,
+                ForeColor = bleuFonce,
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                BorderStyle = BorderStyle.FixedSingle
+            };
+
+            Controls.Add(lblStatut);
+            Controls.Add(txtStatut);
+
             // Bouton enregistrer
             StyliserBouton(btnEnregistrer,
                 Color.FromArgb(28, 150, 125), Color.White);
 
             btnEnregistrer.Text = "Enregistrer le rendez-vous";
-            btnEnregistrer.Location = new Point(230, 565);
+            btnEnregistrer.Location = new Point(230, 620);
             btnEnregistrer.Size = new Size(300, 48);
 
             // Bouton annuler
             StyliserBouton(btnAnnuler,
                 Color.FromArgb(190, 55, 65), Color.White);
 
-            btnAnnuler.Location = new Point(550, 565);
+            btnAnnuler.Location = new Point(550, 620);
             btnAnnuler.Size = new Size(170, 48);
 
             // Adaptation de la fenêtre
@@ -133,12 +164,14 @@ namespace GestionCabinetMedical.UI.Forms
             };
         }
 
+        // Style des labels
         private void StyliserLabel(Label label)
         {
             label.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             label.ForeColor = bleuFonce;
         }
 
+        // Style des listes déroulantes
         private void StyliserCombo(ComboBox combo)
         {
             combo.Font = new Font("Segoe UI", 10F);
@@ -147,6 +180,7 @@ namespace GestionCabinetMedical.UI.Forms
             combo.FlatStyle = FlatStyle.Flat;
         }
 
+        // Style des boutons
         private void StyliserBouton(Button bouton, Color couleur, Color texte)
         {
             bouton.BackColor = couleur;
@@ -158,6 +192,7 @@ namespace GestionCabinetMedical.UI.Forms
             bouton.UseVisualStyleBackColor = false;
         }
 
+        // Chargement des patients
         private void ChargerPatients()
         {
             var patients = _patientManager.ObtenirTous();
@@ -167,6 +202,7 @@ namespace GestionCabinetMedical.UI.Forms
             cmbPatient.ValueMember = "IdPatient";
         }
 
+        // Chargement des médecins
         private void ChargerMedecins()
         {
             var medecins = _medecinManager.ObtenirTous();
@@ -180,6 +216,7 @@ namespace GestionCabinetMedical.UI.Forms
         {
         }
 
+        // Enregistrement du rendez-vous
         private void btnEnregistrer_Click(object sender, EventArgs e)
         {
             if (cmbPatient.SelectedValue == null || cmbMedecin.SelectedValue == null)
@@ -216,6 +253,7 @@ namespace GestionCabinetMedical.UI.Forms
             }
         }
 
+        // Fermeture du formulaire
         private void btnAnnuler_Click(object sender, EventArgs e)
         {
             Close();

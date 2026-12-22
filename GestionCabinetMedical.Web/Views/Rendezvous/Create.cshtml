@@ -1,0 +1,77 @@
+﻿@{
+    ViewData["Title"] = "Réserver un rendez-vous";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Réserver un rendez-vous</h2>
+    @if (ViewBag.Erreur != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Erreur
+        </div>
+    }
+
+    <form asp-controller="Rendezvous" asp-action="Create" method="post">
+
+        <input type="hidden" name="idMedecin" value="@ViewBag.IdMedecin" />
+
+        <div class="mb-3">
+            <label class="form-label">Patient</label>
+
+            <select name="idPatient" class="form-select" required>
+                <option value="">Sélectionner un patient</option>
+
+                @foreach (var patient in ViewBag.Patients)
+                {
+                    <option value="@patient.IdPatient">
+                        @patient.Prenom @patient.Nom
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Date et heure</label>
+
+            <input type="datetime-local"
+                   name="debut"
+                   value="@ViewBag.Debut"
+                   class="form-control"
+                   required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Durée (minutes)</label>
+
+            <select name="duree" class="form-select">
+                <option value="30">30 minutes</option>
+                <option value="45">45 minutes</option>
+                <option value="60">60 minutes</option>
+                <option value="90">90 minutes</option>
+                <option value="120">120 minutes</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Motif</label>
+
+            <textarea name="motif"
+                      class="form-control"
+                      rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Confirmer la réservation
+        </button>
+
+        <a asp-controller="Rendezvous"
+           asp-action="Index"
+           asp-route-idMedecin="@ViewBag.IdMedecin"
+           class="btn btn-secondary">
+            Annuler
+        </a>
+
+    </form>
+
+</div>

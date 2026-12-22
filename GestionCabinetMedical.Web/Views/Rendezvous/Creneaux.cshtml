@@ -1,0 +1,141 @@
+﻿@model List<DateTime>
+
+@{
+    ViewData["Title"] = "Créneaux disponibles";
+}
+
+<div class="container mt-4 creneaux-page">
+
+    <!-- En-tête -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold text-primary">Créneaux disponibles</h2>
+
+            <p class="text-muted">
+                Choisissez un horaire pour réserver votre consultation.
+            </p>
+        </div>
+
+        <div class="creneaux-icon">
+            🕒
+        </div>
+
+    </div>
+
+    <!-- Informations -->
+    <div class="card border-0 shadow-sm mb-4 creneaux-infos">
+
+        <div class="card-body p-4">
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <h6 class="text-muted">Médecin sélectionné</h6>
+                    <h5 class="fw-bold">Médecin #@ViewBag.IdMedecin</h5>
+                </div>
+
+                <div class="col-md-6">
+                    <h6 class="text-muted">Date de consultation</h6>
+                    <h5 class="fw-bold">@ViewBag.Jour</h5>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Nombre de créneaux -->
+    <div class="mb-4">
+
+        <h5 class="fw-bold">
+            Horaires disponibles
+
+            <span class="badge bg-success ms-2">
+                @Model.Count créneau(x)
+            </span>
+        </h5>
+
+    </div>
+
+    <!-- Créneaux -->
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+
+            @foreach (var creneau in Model)
+            {
+                <div class="col-md-3 col-sm-6">
+
+                    <div class="card h-100 border-0 shadow-sm creneau-card">
+
+                        <div class="card-body text-center p-4">
+
+                            <div class="creneau-horloge mb-3">
+                                🕒
+                            </div>
+
+                            <h3 class="fw-bold text-primary">
+                                @creneau.ToString("HH:mm")
+                            </h3>
+
+                            <span class="badge bg-success mb-3">
+                                Disponible
+                            </span>
+
+                            <div>
+
+                                <a asp-controller="Rendezvous"
+                                   asp-action="Create"
+                                   asp-route-idMedecin="@ViewBag.IdMedecin"
+                                   asp-route-debut="@creneau.ToString("yyyy-MM-ddTHH:mm:ss")"
+                                   class="btn btn-primary w-100">
+
+                                    Réserver ce créneau
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center p-5 shadow-sm">
+
+            <div style="font-size: 45px;">📅</div>
+
+            <h5 class="mt-3">Aucun créneau disponible</h5>
+
+            <p class="mb-0">
+                Aucun horaire n'est disponible pour cette date.
+                Veuillez choisir une autre date.
+            </p>
+
+        </div>
+    }
+
+    <!-- Retour -->
+    <div class="mt-4 mb-4">
+
+        <a asp-controller="Rendezvous"
+           asp-action="Index"
+           asp-route-idMedecin="@ViewBag.IdMedecin"
+           asp-route-jour="@ViewBag.Jour"
+           class="btn btn-secondary">
+
+            ← Retour à l'agenda
+
+        </a>
+
+    </div>
+
+</div>
